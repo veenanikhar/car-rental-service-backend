@@ -1,31 +1,36 @@
 package com.carrental.car_rental_service.service;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.carrental.car_rental_service.model.Car;
+import com.carrental.car_rental_service.repository.CarRepository;
 
 @Service
 public class CarService {
     
-    private List<Car> cars = new ArrayList<>();
+    @Autowired
+    private CarRepository carRepository;
+    
+    // private List<Car> cars = new ArrayList<>();
 
-    public CarService(){
-        cars.add(new Car(1, "Model S", "Tesla", 150.0));
-        cars.add(new Car(2, "Civic", "Honda", 50.0));
-    }
+    // public CarService(){
+    //     cars.add(new Car(1, "Model S", "Tesla", 150.0));
+    //     cars.add(new Car(2, "Civic", "Honda", 50.0));
+    // }
 
     public List<Car> getAllCars() {
-        return cars;
+        return carRepository.findAll();
     }
 
     public Car getCarById(int id){
-        return cars.stream().filter(c->c.getId() == id).findFirst().orElse(null);
+        // return cars.stream().filter(c->c.getId() == id).findFirst().orElse(null);
+        return carRepository.findById(id).orElse(null);
     }
 
-    public void addCar(Car car){
-        cars.add(car);
+    public Car addCar(Car car){
+        return carRepository.save(car);
     }
 }

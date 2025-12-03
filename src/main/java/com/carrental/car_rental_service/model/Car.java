@@ -35,5 +35,22 @@ public class Car {
     public double getPricePerDay() {
         return pricePerDay;
     }
+    // Right-click -> Source Action -> choose Getter .. Setter -> Select fields -> OK
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public void setPricePerDay(double pricePerDay) {
+        this.pricePerDay = pricePerDay;
+    }
+    
 }

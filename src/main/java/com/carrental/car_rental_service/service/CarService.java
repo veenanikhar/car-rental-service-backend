@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.carrental.car_rental_service.dto.CarUpdateDto;
+import com.carrental.car_rental_service.exception.CarNotFoundException;
 import com.carrental.car_rental_service.model.Car;
 import com.carrental.car_rental_service.repository.CarRepository;
 
@@ -29,7 +30,8 @@ public class CarService {
     public Car getCarById(int id){
         // return cars.stream().filter(c->c.getId() == id).findFirst().orElse(null);
         // return carRepository.findById(id).orElse(null);
-        return carRepository.findById(id).orElseThrow(()-> new RuntimeException("Car not found with id:" + id));
+        // return carRepository.findById(id).orElseThrow(()-> new RuntimeException("Car not found with id:" + id));
+        return carRepository.findById(id).orElseThrow(()-> new CarNotFoundException("Car not found with id:" + id));
     }
 
     public Car addCar(Car car){
@@ -37,7 +39,8 @@ public class CarService {
     }
 
     public Car updateCarPartially(int id, CarUpdateDto dto){
-        Car car = carRepository.findById(id).orElseThrow(()-> new RuntimeException("Car not found"));
+        // Car car = carRepository.findById(id).orElseThrow(()-> new RuntimeException("Car not found"));
+        Car car = carRepository.findById(id).orElseThrow(()-> new CarNotFoundException("Car not found"));
         
         if(dto.getModel() != null){
             car.setModel(dto.getModel());

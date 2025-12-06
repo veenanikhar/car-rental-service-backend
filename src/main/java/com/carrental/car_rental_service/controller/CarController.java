@@ -14,6 +14,8 @@ import com.carrental.car_rental_service.dto.CarUpdateDto;
 import com.carrental.car_rental_service.model.Car;
 import com.carrental.car_rental_service.service.CarService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/cars")
 public class CarController {
@@ -35,13 +37,13 @@ public class CarController {
     } 
 
     @PostMapping
-    public String addCar(@RequestBody Car car){
-        carService.addCar(car);
+    public String addCar(@Valid @RequestBody CarUpdateDto dto){
+        carService.addCar(dto);
         return "Car added successfully";
     }
 
     @PatchMapping("/{id}")
-    public Car partiallyUpdateCar(@PathVariable int id, @RequestBody CarUpdateDto dto){
+    public Car partiallyUpdateCar(@PathVariable int id,@Valid @RequestBody CarUpdateDto dto){
         return carService.updateCarPartially(id, dto);
     }
 }

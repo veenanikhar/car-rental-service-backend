@@ -34,8 +34,17 @@ public class CarService {
         return carRepository.findById(id).orElseThrow(()-> new CarNotFoundException("Car not found with id:" + id));
     }
 
-    public Car addCar(Car car){
-        return carRepository.save(car);
+    // public Car addCar(Car car){
+    //     return carRepository.save(car);
+    // }
+
+    public void addCar(CarUpdateDto dto){
+        Car car = new Car();
+        car.setModel(dto.getModel());
+        car.setBrand(dto.getBrand());
+        car.setPricePerDay(dto.getPricePerDay());
+
+        carRepository.save(car);
     }
 
     public Car updateCarPartially(int id, CarUpdateDto dto){
